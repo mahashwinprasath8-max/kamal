@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VisionX – Morphed Image Detector</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f8;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .container {
+      background: #ffffff;
+      padding: 25px;
+      border-radius: 12px;
+      width: 360px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+    h2 {
+      margin-bottom: 10px;
+    }
+    input[type="file"] {
+      margin: 15px 0;
+    }
+    img {
+      max-width: 100%;
+      border-radius: 8px;
+      margin-top: 10px;
+      display: none;
+    }
+    button {
+      padding: 10px 20px;
+      background: #2563eb;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      margin-top: 15px;
+    }
+    button:hover {
+      background: #1e40af;
+    }
+    .result {
+      margin-top: 15px;
+      font-weight: bold;
+    }
+    .footer {
+      margin-top: 20px;
+      font-size: 12px;
+      color: #555;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>VisionX</h2>
+    <p>AI-based Morphed Image Detection</p>
+
+    <input type="file" id="imageInput" accept="image/*" />
+    <img id="preview" />
+
+    <button onclick="detectMorphed()">Detect</button>
+
+    <div class="result" id="result"></div>
+
+    <div class="footer">Created by Ashvanth and Kalanidhi</div>
+  </div>
+
+  <script>
+    const imageInput = document.getElementById('imageInput');
+    const preview = document.getElementById('preview');
+    const result = document.getElementById('result');
+
+    imageInput.addEventListener('change', () => {
+      const file = imageInput.files[0];
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = () => {
+          preview.src = reader.result;
+          preview.style.display = 'block';
+          result.textContent = '';
+        };
+        reader.readAsDataURL(file);
+      }
+    });
+
+    function detectMorphed() {
+      if (!imageInput.files[0]) {
+        result.textContent = 'Please upload an image first.';
+        result.style.color = 'red';
+        return;
+      }
+
+      // Demo logic (placeholder for real AI model)
+      const isMorphed = Math.random() > 0.5;
+
+      if (isMorphed) {
+        result.textContent = '⚠️ This image may be MORPHED';
+        result.style.color = 'red';
+      } else {
+        result.textContent = '✅ This image appears to be REAL';
+        result.style.color = 'green';
+      }
+    }
+  </script>
+</body>
+</html>
